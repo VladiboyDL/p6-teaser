@@ -142,6 +142,12 @@ node _build/pdf/build_pdfs.mjs      # all 44 PDFs carry the same texts
 
 ## Dev notes
 
+### 2026-12-02 · ID reklamného účtu preč z verejného repa · chore/remove-ad-account-id · Vlad + Claude
+
+- Z poznámky z 2026-09-22 vyhodené ID Meta reklamného účtu. Repo je verejné a ID účtov sem nepatria; Pixel ID
+  a Google Ads ID v `config.js` ostávajú, tie sú na webe verejné z princípu.
+- Prosím, do repa (kód ani poznámky) nepíšte ID reklamných účtov, business portfólia, rozpočty ani limity účtu.
+
 ### 2026-11-25 · vizualizácia z dvora: nové schodiskové pole · feat/vizualizacia-dvor-v2 · Vlad + Claude
 
 - `vizualizacia/eagcamgx/`: obrázok vymenený za druhú verziu. Mení sa len pole nad zadným vchodom: je celé presklené,
@@ -446,8 +452,8 @@ node _build/pdf/build_pdfs.mjs      # all 44 PDFs carry the same texts
   právne stránky na svojej strane.
 - Kód sa nemenil: pixel načítava `consent.js` až po súhlase s marketingom (PageView), `teaser.js` posiela
   `Lead` po odoslaní registrácie. CSP už `connect.facebook.net` aj `www.facebook.com` povoľuje.
-- Ad account P6 Byty (`28619163461082427`) je zatiaľ prázdny a **nemá platobnú metódu**. Kampane sa pripravujú
-  cez oficiálny Meta Ads MCP a vytvárajú sa v stave PAUSED.
+- Kampane sa pripravujú cez oficiálny Meta Ads MCP a vytvárajú sa v stave PAUSED. ID reklamných účtov do tohto
+  repa nepatria (je verejné), sú v interných podkladoch.
 
 ### 2026-09-21 · only public files are deployed · ci/publish-only-public · Vlad + Claude
 - Vlad decided the open point from PR #1's heads-up: Pages now deploys through `.github/workflows/pages.yml` (repository setting switched from
