@@ -146,6 +146,7 @@ node _build/pdf/build_pdfs.mjs      # all 44 PDFs carry the same texts
 
 - Nová samostatná stránka `/novy-rok/`: tri novoročné videá a odkaz na Instagram. Vedie na ňu
   novoročný e-mail. Nie je v menu ani v sitemap, má `noindex`, žiadne meranie, jazyk podľa `?lang=` (sk, cs, en, de, uk).
+- Videá sú v posuvnom výbere (`novy-rok.js`, bez knižnice): stredné sa prehráva, ťahanie, šípky, klávesy. Bez skriptu ostanú vedľa seba (feat/novy-rok-vyber).
 - `assets/img/email/novy-rok-2027.jpg` je obrázok do toho e-mailu; nepremenovať ani nemazať, e-maily si ho načítavajú z webu.
 - Rovnako `assets/img/email/instagram.png` (ikona v tlačidle v e-maile aj na stránke; doplnené vetvou feat/novy-rok-ikona).
 - Úvodnej stránky ani oficiálneho webu sa zmena netýka. **Filip:** nič od teba netreba.

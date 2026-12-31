@@ -10,6 +10,7 @@
 <title>P6 · Všetko dobré do roku 2027</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <!-- An unlisted page: the New Year e-mail links here. Not in the menu, not in the sitemap, not indexed, no analytics. -->
+<script src="novy-rok.js?v=2"></script>
 <style>
   @font-face { font-family: "Newsreader"; font-style: normal; font-weight: 200 800; font-display: swap; size-adjust: 92%;
     src: url("/assets/fonts/newsreader-normal-latin-ext.woff2") format("woff2");
@@ -24,29 +25,64 @@
     src: url("/assets/fonts/inter-latin.woff2") format("woff2");
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
-  :root { --ink: #14120F; --paper: #F7F4EF; --sand-2: #C4AB89; --muted: rgba(247, 244, 239, .72); --line: rgba(247, 244, 239, .18); }
+  :root { --ink: #14120F; --paper: #F7F4EF; --sand-2: #C4AB89; --muted: rgba(247, 244, 239, .76); --line: rgba(247, 244, 239, .18);
+          --h: clamp(340px, calc(100svh - 372px), 700px); --w: min(calc(var(--h) * .5625), 66vw); }
   * { box-sizing: border-box; }
   html { background: var(--ink); }
-  body { margin: 0; color: var(--paper); font: 400 1rem/1.55 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
-  header, main, footer { max-width: 1040px; margin: 0 auto; padding-left: clamp(16px, 4vw, 40px); padding-right: clamp(16px, 4vw, 40px); }
-  header { padding-top: clamp(28px, 6vw, 56px); padding-bottom: 28px; }
-  .brand { margin: 0 0 14px; font-weight: 500; font-size: .82rem; color: var(--sand-2); }
-  h1 { margin: 0; font: 400 clamp(2rem, 1.4rem + 2.6vw, 3.2rem)/1.08 "Newsreader", "Iowan Old Style", Georgia, serif; letter-spacing: -.01em; text-wrap: balance; }
-  header p:last-child { margin: 14px 0 0; max-width: 46ch; color: var(--muted); }
-  main { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 28px); }
+  body { position: relative; margin: 0; min-height: 100svh; display: flex; flex-direction: column; overflow-x: clip; isolation: isolate; color: var(--paper);
+         font: 400 1rem/1.55 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+
+  /* the light of the chosen film spills into the room behind it */
+  .glow { position: absolute; inset: 0; z-index: -1; overflow: clip; }
+  .glow img { position: absolute; left: 50%; top: 46%; width: max(110vw, 900px); height: 90%; object-fit: cover; transform: translate(-50%, -50%); filter: blur(70px) saturate(1.25); opacity: 0; }
+  .glow::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(20, 18, 15, .84), rgba(20, 18, 15, .5) 45%, #14120F 96%); }
+
+  header { padding: clamp(24px, 4.5svh, 48px) 20px clamp(18px, 3svh, 30px); text-align: center; }
+  .brand { margin: 0 0 10px; font-weight: 500; font-size: .82rem; color: var(--sand-2); }
+  h1 { margin: 0; font: 400 clamp(2rem, 1.4rem + 2.4vw, 3.2rem)/1.08 "Newsreader", "Iowan Old Style", Georgia, serif; letter-spacing: -.01em; text-wrap: balance; }
+  header p:last-child { margin: 12px auto 0; max-width: 46ch; color: var(--muted); text-wrap: balance; }
+
+  main { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 20px; }
   figure { margin: 0; }
-  video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 6px; background: #24201B; }
-  figcaption { margin-top: 10px; font-size: .92rem; color: var(--muted); }
-  .follow { max-width: 1040px; margin: 0 auto; padding: 32px clamp(16px, 4vw, 40px); }
-  .follow a { display: inline-flex; align-items: center; gap: 12px; padding: 14px 22px; border-radius: 3px; background: var(--paper); color: var(--ink); font-weight: 500; text-decoration: none; }
-  .follow a:hover { background: var(--sand-2); }
-  a:focus-visible, video:focus-visible { outline: 2px solid var(--sand-2); outline-offset: 3px; }
-  footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding-top: 18px; padding-bottom: 28px; font-size: .85rem; color: var(--muted); border-top: 1px solid var(--line); }
+  video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 10px; background: #24201B; object-fit: cover; }
+  figcaption { margin-top: 10px; color: var(--muted); }
+  .hit, .pick { display: none; }
+
+  .js main { position: relative; display: block; overflow-x: clip; overflow-y: visible; max-width: none; height: calc(var(--w) / .5625); padding: 0; perspective: 1400px; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+  .js main.drag { cursor: grabbing; }
+  .js figure { position: absolute; left: 50%; top: 0; width: var(--w); margin-left: calc(var(--w) / -2); border-radius: 12px; will-change: transform, opacity; }
+  .js figcaption { display: none; }
+  .js video { border-radius: 12px; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .7); }
+  .shade { display: none; }
+  .js .shade { display: block; position: absolute; inset: 0; border-radius: 12px; background: var(--ink); opacity: 0; pointer-events: none; }
+  .js .hit { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; padding: 0; border: 0; border-radius: 12px; background: none; color: var(--ink); cursor: pointer; touch-action: pan-y; }
+  .js .playing .hit { display: none; }
+  .play { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: var(--paper); transition: scale .2s cubic-bezier(.2, .8, .2, 1), background-color .2s; }
+  .play svg { width: 34px; height: 34px; margin-left: 5px; }
+  .js .on .hit:active .play { scale: .94; }
+
+  .js .pick { display: grid; grid-template-columns: 52px minmax(0, 17rem) 52px; align-items: center; justify-content: center; gap: 12px; padding: 20px 16px 0; text-align: center; }
+  .pick button { display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 1px solid rgba(247, 244, 239, .4); border-radius: 50%; background: none; color: var(--paper); cursor: pointer; transition: background-color .2s, color .2s, scale .2s; }
+  .pick button:active { scale: .94; }
+  .pick svg { width: 22px; height: 22px; }
+  .pick p { margin: 0; font: 400 1.35rem/1.25 "Newsreader", "Iowan Old Style", Georgia, serif; }
+
+  .follow { margin: 0; padding: 22px 20px 30px; text-align: center; }
+  .follow a { display: inline-flex; align-items: center; gap: 12px; padding: 12px 20px; border-radius: 4px; background: var(--paper); color: var(--ink); font-weight: 500; text-decoration: none; transition: background-color .2s; }
+  a:focus-visible, button:focus-visible, video:focus-visible { outline: 2px solid var(--sand-2); outline-offset: 4px; }
+  @media (hover: hover) {
+    .js .on .hit:hover .play { scale: 1.06; background: #fff; }
+    .pick button:hover { background: var(--paper); color: var(--ink); }
+    .follow a:hover { background: var(--sand-2); }
+  }
+  footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; width: 100%; max-width: 1040px; margin: auto auto 0; padding: 16px 20px 22px; font-size: .85rem; color: var(--muted); border-top: 1px solid var(--line); }
   footer a { color: inherit; text-underline-offset: 3px; }
-  @media (max-width: 700px) { main { grid-template-columns: 1fr; gap: 28px; } }
+  @media (max-width: 700px) { .play { width: 72px; height: 72px; } .pick p { font-size: 1.2rem; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
+<div class="glow" aria-hidden="true"><img src="r1-rodina.jpg" alt=""><img src="r2-chalan.jpg" alt=""><img src="r3-spolubyvajuci.jpg" alt=""></div>
 <header>
   <p class="brand">P6 · Bratislava · Ružinov</p>
   <h1 data-t="0">Všetko dobré do roku 2027</h1>
@@ -55,22 +91,32 @@
 <main>
   <figure>
     <video controls playsinline preload="metadata" poster="r1-rodina.jpg" width="1080" height="1920" aria-labelledby="r1-rodina"><source src="r1-rodina.mp4" type="video/mp4"></video>
+    <span class="shade"></span>
+    <button class="hit" type="button"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.8v16.4a1 1 0 0 0 1.5.86l13.2-8.2a1 1 0 0 0 0-1.72L7.500 2.94A1 1 0 0 0 6 3.800z"/></svg></span></button>
     <figcaption id="r1-rodina" data-t="4">Rodina</figcaption>
   </figure>
   <figure>
     <video controls playsinline preload="metadata" poster="r2-chalan.jpg" width="1080" height="1920" aria-labelledby="r2-chalan"><source src="r2-chalan.mp4" type="video/mp4"></video>
+    <span class="shade"></span>
+    <button class="hit" type="button"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.8v16.4a1 1 0 0 0 1.5.86l13.2-8.2a1 1 0 0 0 0-1.72L7.500 2.94A1 1 0 0 0 6 3.800z"/></svg></span></button>
     <figcaption id="r2-chalan" data-t="5">V detskej izbe u rodičov</figcaption>
   </figure>
   <figure>
     <video controls playsinline preload="metadata" poster="r3-spolubyvajuci.jpg" width="1080" height="1920" aria-labelledby="r3-spolubyvajuci"><source src="r3-spolubyvajuci.mp4" type="video/mp4"></video>
+    <span class="shade"></span>
+    <button class="hit" type="button"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.8v16.4a1 1 0 0 0 1.5.86l13.2-8.2a1 1 0 0 0 0-1.72L7.500 2.94A1 1 0 0 0 6 3.800z"/></svg></span></button>
     <figcaption id="r3-spolubyvajuci" data-t="6">Spolubývajúci</figcaption>
   </figure>
 </main>
+<div class="pick">
+  <button type="button" id="prev" aria-label="Predchádzajúce video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <p id="name" aria-live="polite"></p>
+  <button type="button" id="next" aria-label="Ďalšie video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
 <p class="follow"><a href="https://www.instagram.com/bytyp6/" rel="noopener"><img src="/assets/img/email/instagram.png" width="28" height="28" alt=""><span data-t="2">Sledovať @bytyp6 na Instagrame</span></a></p>
 <footer>
   <span data-t="3">Ilustračná vizualizácia</span>
   <a href="/">bytyp6.sk</a>
 </footer>
-<script src="novy-rok.js" defer></script>
 </body>
 </html>
